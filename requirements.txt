@@ -5,6 +5,8 @@ joblib
 python-dotenv
 streamlit
 plotly
+matplotlib
+requests
 groq
 httpx
 PySide6

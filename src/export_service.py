@@ -11,10 +11,7 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-os.environ["QT_QPA_PLATFORM"] = "offscreen"
-from PySide6.QtWidgets import QApplication
-from PySide6.QtGui import QTextDocument, QPageSize, QFont, QFontDatabase
-from PySide6.QtPrintSupport import QPrinter
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 import matplotlib
 matplotlib.use("Agg")
@@ -358,6 +355,13 @@ def _render_chart_predict(df, dist, price, d, sel_c, ly, lang):
 # ---------------------------------------------------------------------------
 def _render_html_to_pdf(html_content):
     os.environ["QT_QPA_PLATFORM"] = "offscreen"
+    try:
+        from PySide6.QtWidgets import QApplication
+        from PySide6.QtGui import QTextDocument, QPageSize, QFont, QFontDatabase
+        from PySide6.QtPrintSupport import QPrinter
+    except (ImportError, OSError):
+        return None
+
     app = QApplication.instance()
     if not app:
         app = QApplication(["--platform", "offscreen"])
@@ -1529,15 +1533,22 @@ def render_dashboard_export_bar(page_id, df, dist, price, msp, soil, land, yr, l
             pdf_bytes = generate_pdf_dashboard(page_id, df, dist, price, msp, soil, land, yr, lang=lang, extra_params=extra_params)
             fname = f"AgriSense_{page_id.title()}{filt_suffix}_{yr}.pdf"
             btn_lbl = "⬇️ Download PDF" if lang == "en" else "⬇️ PDF ಡೌನ್‌ಲೋಡ್"
-            st.download_button(
-                label=btn_lbl,
-                data=pdf_bytes,
-                file_name=fname,
-                mime="application/pdf",
-                key=f"dl_pdf_btn_{btn_sig}",
-                type="primary",
-                use_container_width=True
-            )
+            if pdf_bytes:
+                st.download_button(
+                    label=btn_lbl,
+                    data=pdf_bytes,
+                    file_name=fname,
+                    mime="application/pdf",
+                    key=f"dl_pdf_btn_{btn_sig}",
+                    type="primary",
+                    use_container_width=True
+                )
+            else:
+                st.info(
+                    "PDF export is unavailable in this headless container (missing Qt system libraries). Use Power BI (.pbix) export instead."
+                    if lang == "en"
+                    else "ಈ ಸರ್ವರ್ ಪರಿಸರದಲ್ಲಿ PDF ರಫ್ತು ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು Power BI (.pbix) ಆಯ್ಕೆಯನ್ನು ಬಳಸಿ."
+                )
         else:
             pbix_bytes = generate_pbix_dashboard(page_id, df, dist, price, msp, soil, land, yr, lang=lang, extra_params=extra_params)
             fname = f"AgriSense_{page_id.title()}{filt_suffix}.pbix"
