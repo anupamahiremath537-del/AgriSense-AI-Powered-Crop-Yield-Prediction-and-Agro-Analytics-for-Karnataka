@@ -327,6 +327,124 @@ div.st-key-chat_fab_btn button * {
     margin: 0 !important;
     padding: 0 !important;
 }
+/* Mobile & Tablet Responsiveness */
+.stApp, [data-testid="stAppViewContainer"] {
+    overflow-x: hidden !important;
+}
+[data-testid="stPlotlyChart"],
+[data-testid="stDataFrame"],
+.js-plotly-plot {
+    max-width: 100% !important;
+}
+@media (max-width: 768px) {
+    .block-container {
+        padding: 0.75rem 0.75rem 5.25rem 0.75rem !important;
+    }
+    .hero {
+        padding: 18px 16px !important;
+        border-radius: 14px !important;
+        margin-bottom: 12px !important;
+    }
+    .hero h1 {
+        font-size: 1.45rem !important;
+        line-height: 1.25 !important;
+    }
+    .hero p {
+        font-size: 0.88rem !important;
+        line-height: 1.4 !important;
+    }
+    .kpi {
+        padding: 12px 10px !important;
+        border-radius: 12px !important;
+        margin-bottom: 8px !important;
+    }
+    .kpi .ic {
+        font-size: 1.5rem !important;
+    }
+    .kpi .v {
+        font-size: 1.3rem !important;
+    }
+    .kpi .l {
+        font-size: 0.8rem !important;
+    }
+    .pick {
+        padding: 12px 14px !important;
+        font-size: 0.95rem !important;
+        border-left-width: 5px !important;
+        border-radius: 12px !important;
+    }
+    div[class*="st-key-filter_box"] {
+        padding: 12px 12px 10px 12px !important;
+        border-radius: 12px !important;
+        border-left-width: 4px !important;
+        margin-bottom: 14px !important;
+    }
+    div[class*="st-key-filter_box"] label,
+    div[class*="st-key-filter_box"] label p {
+        font-size: 0.86rem !important;
+    }
+    .stTabs [data-baseweb="tab-list"] {
+        width: 100% !important;
+        gap: 6px !important;
+        padding: 6px !important;
+        border-radius: 12px !important;
+    }
+    .stTabs [data-baseweb="tab"],
+    .stTabs button[data-baseweb="tab"] {
+        flex: 1 1 auto !important;
+        padding: 8px 10px !important;
+        min-height: 38px !important;
+        font-size: 0.82rem !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+    .stTabs [data-baseweb="tab"] p,
+    .stTabs button[data-baseweb="tab"] p,
+    .stTabs [data-baseweb="tab"] span {
+        font-size: 0.82rem !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div.st-key-top_btn_lang_en) {
+        flex-direction: row !important;
+        gap: 8px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(div.st-key-top_btn_lang_en) > div[data-testid="stColumn"] {
+        flex: 1 1 50% !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+    div.st-key-top_btn_lang_en button,
+    div.st-key-top_btn_lang_kn button {
+        padding: 4px 10px !important;
+        font-size: 0.82rem !important;
+        min-height: 36px !important;
+        height: 36px !important;
+    }
+    .st-key-chat_fab_btn,
+    div.st-key-chat_fab_btn,
+    div[data-testid="stButton"].st-key-chat_fab_btn {
+        bottom: 16px !important;
+        right: 16px !important;
+        width: 52px !important;
+        height: 52px !important;
+    }
+    .st-key-chat_fab_btn button,
+    div.st-key-chat_fab_btn button,
+    div[data-testid="stButton"].st-key-chat_fab_btn button,
+    .st-key-chat_fab_btn div button {
+        width: 52px !important;
+        height: 52px !important;
+        min-width: 52px !important;
+        min-height: 52px !important;
+        max-width: 52px !important;
+        max-height: 52px !important;
+        font-size: 22px !important;
+        border-width: 2.5px !important;
+    }
+    .st-key-chat_fab_btn button *,
+    div.st-key-chat_fab_btn button * {
+        font-size: 22px !important;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 

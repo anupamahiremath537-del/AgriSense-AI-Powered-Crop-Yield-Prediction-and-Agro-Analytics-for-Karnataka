@@ -978,7 +978,7 @@ def render_live_weather_card(
         </div>
 
         <!-- Middle Content Grid: Hero Weather Display + Metric Badges + 3-Day Forecast -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: stretch; margin-bottom: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; align-items: stretch; margin-bottom: 20px;">
             
             <!-- Hero Weather Stat Card -->
             <div style="
@@ -1206,6 +1206,14 @@ def render_live_weather_card(
         display: inline-block;
         animation: pulse-live-dot 1.8s infinite;
     }
+    .weather-btn-spacer {
+        height: 28px;
+    }
+    @media (max-width: 768px) {
+        .weather-btn-spacer {
+            display: none;
+        }
+    }
     </style>
     """
 
@@ -1253,7 +1261,7 @@ def render_live_weather_card(
                 st.rerun()
 
         with col_sim:
-            st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+            st.markdown("<div class='weather-btn-spacer'></div>", unsafe_allow_html=True)
             sim_lbl = "⛈️ ಭಾರಿ ಮಳೆ ಎಚ್ಚರಿಕೆ ಡೆಮೊ" if lang == "kn" else "⛈️ Test Heavy Rain Alert (48h)"
             sim_val = st.toggle(
                 sim_lbl,
@@ -1266,7 +1274,7 @@ def render_live_weather_card(
                 st.rerun()
 
         with col_refresh:
-            st.markdown("<div style='height: 28px;'></div>", unsafe_allow_html=True)
+            st.markdown("<div class='weather-btn-spacer'></div>", unsafe_allow_html=True)
             ref_lbl = "🔄 " + ("ಸಿಂಕ್ ಲೈವ್" if lang == "kn" else "Sync Live")
             if st.button(ref_lbl, key=f"{key_prefix}_btn_refresh", help="Re-query Open-Meteo live API", use_container_width=True):
                 st.cache_data.clear()

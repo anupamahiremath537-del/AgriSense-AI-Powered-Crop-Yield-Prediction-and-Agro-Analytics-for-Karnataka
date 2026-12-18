@@ -788,6 +788,50 @@ def generate_geomap_html(data, initial_district=None):
     .workspace-layout {{
       grid-template-columns: 1fr;
       height: auto;
+      min-height: auto;
+    }}
+    .map-viewport {{
+      min-height: 400px;
+      height: 430px;
+    }}
+  }}
+  @media (max-width: 640px) {{
+    .geomap-container {{
+      padding: 12px;
+      border-radius: 16px;
+    }}
+    .layer-pills {{
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      border-radius: 16px;
+    }}
+    .layer-btn {{
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }}
+    .action-controls {{
+      width: 100%;
+    }}
+    .search-select {{
+      min-width: 0;
+      width: 100%;
+      flex: 1 1 100%;
+    }}
+    .spotlight-banner {{
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }}
+    .map-viewport {{
+      min-height: 360px;
+      height: 380px;
+    }}
+    .soil-grid {{
+      grid-template-columns: 1fr;
     }}
   }}
 
@@ -2336,7 +2380,7 @@ def render_karnataka_map_page(df, dist, price, msp, soil, land, rain, temp, ly, 
 
     # Render High-Fidelity Interactive SVG Geo-Map Component
     html_content = generate_geomap_html(map_data, initial_district=init_gj_dist)
-    components.html(html_content, height=880, scrolling=False)
+    components.html(html_content, height=880, scrolling=True)
 
     # -------------------------------------------------------------
     # Deep District AI Advisory & Intelligence Actions Bar

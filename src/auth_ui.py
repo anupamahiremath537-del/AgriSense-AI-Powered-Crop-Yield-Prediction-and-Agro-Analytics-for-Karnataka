@@ -171,16 +171,17 @@ header, footer, [data-testid="stSidebar"], [data-testid="collapsedControl"] {
 
 /* Perfect Vertical & Horizontal Middle Centering */
 .stApp {
-    min-height: 100vh !important;
-    height: 100vh !important;
+    min-height: 100dvh !important;
+    height: auto !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    overflow-x: hidden !important;
 }
 
 [data-testid="stAppViewContainer"] {
-    min-height: 100vh !important;
-    height: 100vh !important;
+    min-height: 100dvh !important;
+    height: auto !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
@@ -192,7 +193,7 @@ section.main {
     flex-direction: column !important;
     justify-content: center !important;
     align-items: center !important;
-    min-height: 100vh !important;
+    min-height: 100dvh !important;
     width: 100% !important;
 }
 
@@ -392,6 +393,36 @@ div[data-testid="stVerticalBlock"] {
     text-align: right !important;
     display: flex;
     justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+    .block-container {
+        padding: 0.75rem 12px !important;
+    }
+    .st-key-agri_auth_card,
+    div.st-key-agri_auth_card,
+    div[data-testid="stVerticalBlockBorderWrapper"],
+    .block-container div[data-testid="stVerticalBlockBorderWrapper"] {
+        padding: 24px 18px 22px 18px !important;
+        border-radius: 22px !important;
+    }
+    .card-title {
+        font-size: 22px !important;
+    }
+    .card-subtitle {
+        font-size: 12.5px !important;
+        margin-bottom: 14px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.forgot-align) {
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 6px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.forgot-align) > div[data-testid="stColumn"] {
+        flex: 1 1 50% !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
 }
 </style>
 """)
