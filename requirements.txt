@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+joblib
+python-dotenv
+streamlit
+plotly
+groq
+httpx
+PySide6
+opencv-python-headless

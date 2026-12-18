@@ -1,0 +1,12 @@
+.env
+venv/
+__pycache__/
+*.pyc
+models/*.joblib
+data/raw/*
+data/processed/*
+data/synthetic/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+assets/agrisense_*
+.DS_Store
